@@ -42,7 +42,7 @@ SSocketRawParsedMessage Hyprwire::parseFromFd(const Hyprutils::OS::CFileDescript
         if (sizeWritten < 0)
             return {};
 
-        message.data.append_range(std::span<uint8_t>(buffer, sizeWritten));
+        { auto __ar = (std::span<uint8_t>(buffer, sizeWritten)); message.data.insert(message.data.end(), __ar.begin(), __ar.end()); };
 
         // check for control
         cmsghdr* recvdCmsg = CMSG_FIRSTHDR(&msg);

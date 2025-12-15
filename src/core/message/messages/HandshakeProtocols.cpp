@@ -56,11 +56,11 @@ CHandshakeProtocolsMessage::CHandshakeProtocolsMessage(const std::vector<std::st
         HW_MESSAGE_MAGIC_TYPE_VARCHAR,
     };
 
-    m_data.append_range(g_messageParser->encodeVarInt(protocols.size()));
+    { auto __ar = (g_messageParser->encodeVarInt(protocols.size())); m_data.insert(m_data.end(), __ar.begin(), __ar.end()); };
 
     for (const auto& p : protocols) {
-        m_data.append_range(g_messageParser->encodeVarInt(p.size()));
-        m_data.append_range(p);
+        { auto __ar = (g_messageParser->encodeVarInt(p.size())); m_data.insert(m_data.end(), __ar.begin(), __ar.end()); };
+        { auto __ar = (p); m_data.insert(m_data.end(), __ar.begin(), __ar.end()); };
     }
 
     m_data.emplace_back(HW_MESSAGE_MAGIC_END);

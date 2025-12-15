@@ -106,8 +106,8 @@ uint32_t IWireObject::call(uint32_t id, ...) {
             case HW_MESSAGE_MAGIC_TYPE_VARCHAR: {
                 data.emplace_back(HW_MESSAGE_MAGIC_TYPE_VARCHAR);
                 auto str = va_arg(va, const char*);
-                data.append_range(g_messageParser->encodeVarInt(std::string_view(str).size()));
-                data.append_range(std::string_view(str));
+                { auto __ar = (g_messageParser->encodeVarInt(std::string_view(str).size())); data.insert(data.end(), __ar.begin(), __ar.end()); };
+                { auto __ar = (std::string_view(str)); data.insert(data.end(), __ar.begin(), __ar.end()); };
                 break;
             }
 
@@ -118,7 +118,7 @@ uint32_t IWireObject::call(uint32_t id, ...) {
 
                 auto arrayData = va_arg(va, void*);
                 auto arrayLen  = va_arg(va, uint32_t);
-                data.append_range(g_messageParser->encodeVarInt(arrayLen));
+                { auto __ar = (g_messageParser->encodeVarInt(arrayLen)); data.insert(data.end(), __ar.begin(), __ar.end()); };
 
                 switch (arrType) {
                     case HW_MESSAGE_MAGIC_TYPE_UINT:
@@ -134,8 +134,8 @@ uint32_t IWireObject::call(uint32_t id, ...) {
                     case HW_MESSAGE_MAGIC_TYPE_VARCHAR: {
                         for (size_t i = 0; i < arrayLen; ++i) {
                             const char* element = rc<const char**>(arrayData)[i];
-                            data.append_range(g_messageParser->encodeVarInt(std::string_view(element).size()));
-                            data.append_range(std::string_view(element));
+                            { auto __ar = (g_messageParser->encodeVarInt(std::string_view(element).size())); data.insert(data.end(), __ar.begin(), __ar.end()); };
+                            { auto __ar = (std::string_view(element)); data.insert(data.end(), __ar.begin(), __ar.end()); };
                         }
                         break;
                     }
@@ -202,7 +202,7 @@ void IWireObject::called(uint32_t id, const std::span<const uint8_t>& data, cons
     if (!method.returnsType.empty())
         params.emplace_back(HW_MESSAGE_MAGIC_TYPE_SEQ);
 
-    params.append_range(method.params);
+    { auto __ar = (method.params); params.insert(params.end(), __ar.begin(), __ar.end()); };
 
     if (method.since > m_version) {
         const auto MSG = std::format("method {} since {} but has {}", id, method.since, m_version);

@@ -65,10 +65,10 @@ CBindProtocolMessage::CBindProtocolMessage(const std::string& protocol, uint32_t
 
     m_data.emplace_back(HW_MESSAGE_MAGIC_TYPE_VARCHAR);
 
-    m_data.append_range(g_messageParser->encodeVarInt(protocol.length()));
-    m_data.append_range(protocol);
+    { auto __ar = (g_messageParser->encodeVarInt(protocol.length())); m_data.insert(m_data.end(), __ar.begin(), __ar.end()); };
+    { auto __ar = (protocol); m_data.insert(m_data.end(), __ar.begin(), __ar.end()); };
 
-    m_data.append_range(std::vector<uint8_t>{HW_MESSAGE_MAGIC_TYPE_UINT, 0, 0, 0, 0});
+    { auto __ar = (std::vector<uint8_t>{HW_MESSAGE_MAGIC_TYPE_UINT, 0, 0, 0, 0}); m_data.insert(m_data.end(), __ar.begin(), __ar.end()); };
 
     *rc<uint32_t*>(&m_data[m_data.size() - 4]) = version;
 

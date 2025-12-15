@@ -58,7 +58,7 @@ CFatalErrorMessage::CFatalErrorMessage(SP<IWireObject> obj, uint32_t errorId, co
     *rc<uint32_t*>(&m_data[2]) = obj ? obj->m_id : 0;
     *rc<uint32_t*>(&m_data[7]) = errorId;
 
-    m_data.append_range(g_messageParser->encodeVarInt(msg.size()));
-    m_data.append_range(msg);
+    { auto __ar = (g_messageParser->encodeVarInt(msg.size())); m_data.insert(m_data.end(), __ar.begin(), __ar.end()); };
+    { auto __ar = (msg); m_data.insert(m_data.end(), __ar.begin(), __ar.end()); };
     m_data.emplace_back(HW_MESSAGE_MAGIC_END);
 }
